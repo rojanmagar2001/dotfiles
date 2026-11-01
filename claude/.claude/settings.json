@@ -135,6 +135,9 @@
   "sandbox": {
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
+    "network": {
+      "allowedDomains": ["dev.azure.com"]
+    },
     "filesystem": {
       "denyRead": [
         "~/.ssh",
