@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Claude Code status line: directory, git branch, model, context window used.
+# Claude Code status line: directory, git branch, model, context window used,
+# plan limits used.
 
 input=$(cat)
 
@@ -23,6 +24,17 @@ magenta=$'\033[35m'
 cyan=$'\033[36m'
 sep="${dim} │ ${reset}"
 
+# Green below 50%, yellow below 80%, red from there.
+level_color() {
+    if [ "$1" -lt 50 ]; then
+        printf '\033[32m'
+    elif [ "$1" -lt 80 ]; then
+        printf '\033[33m'
+    else
+        printf '\033[31m'
+    fi
+}
+
 out="${blue} ${label}${reset}"
 [ -n "$branch" ] && out+="${sep}${magenta} ${branch}${reset}"
 out+="${sep}${cyan}󰧑 ${model}${reset}"
@@ -30,13 +42,7 @@ out+="${sep}${cyan}󰧑 ${model}${reset}"
 if [ -n "$used" ]; then
     pct=${used%.*}
     [ "$pct" -gt 100 ] && pct=100
-    if [ "$pct" -lt 50 ]; then
-        color=$'\033[32m'
-    elif [ "$pct" -lt 80 ]; then
-        color=$'\033[33m'
-    else
-        color=$'\033[31m'
-    fi
+    color=$(level_color "$pct")
 
     filled=$(((pct + 5) / 10))
     [ "$filled" -gt 10 ] && filled=10
@@ -47,5 +53,13 @@ if [ -n "$used" ]; then
 
     out+="${sep}${bar}${reset}${color} ${pct}%${reset}"
 fi
+
+# Either window can be missing: before the first response of a session, or on a
+# plan that does not report limits.
+for window in five_hour:5h seven_day:7d; do
+    limit=$(printf '%s' "$input" | jq -r ".rate_limits.${window%:*}.used_percentage // empty")
+    limit=${limit%.*}
+    [ -n "$limit" ] && out+="${sep}${dim}${window#*:}${reset} $(level_color "$limit")${limit}%${reset}"
+done
 
 printf '%s' "$out"
