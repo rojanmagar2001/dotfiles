@@ -1,14 +1,14 @@
 {
-  "permissions": {
-    "defaultMode": "auto"
-  },
-  "model": "opus",
+  "cleanupPeriodDays": 90,
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
-  "cleanupPeriodDays": 90,
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -111,7 +111,8 @@
     "frontend-design@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true,
     "last30days@last30days-skill": true,
-    "lemo-opuscar@lemolab": true
+    "lemo-opuscar@lemolab": true,
+    "codex@openai-codex": false
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -150,6 +151,12 @@
       "source": {
         "source": "github",
         "repo": "lemomo-ai/lemo-opuscar"
+      }
+    },
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
       }
     }
   },
