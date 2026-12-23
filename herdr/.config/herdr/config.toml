@@ -26,8 +26,11 @@ onboarding = false
 # red = "#ff6188"
 # green = "#a6e3a1"
 
-name = "vesper"
+name = "nord"
 auto_switch = false
+[theme.custom]
+# nord's #4C566A is too dark for the agent panel headers and the dimmed second rows
+overlay0 = "#8B93A3"
 [terminal]
 # Executable used for new interactive panes.
 # Empty means $SHELL, then /bin/sh.
