@@ -3,6 +3,12 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "cleanupPeriodDays": 90,
   "hooks": {
     "PreToolUse": [
       {
