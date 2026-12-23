@@ -9,10 +9,13 @@ alias restart='sudo reboot'
 alias path='echo -e ${PATH//:/\\n}'
 
 # ----------------------------------------------------------------------- ls --
-alias ls='eza --icons=always --group-directories-first'
-alias ll='eza --icons=always --group-directories-first --long --git'
-alias la='eza --icons=always --group-directories-first --long --all --git'
-alias lt='eza --icons=always --tree --level=2'
+# Skipped in Claude Code shells: their stdin never closes and eza waits on it forever.
+if [[ -z $CLAUDECODE ]]; then
+  alias ls='eza --icons=always --group-directories-first'
+  alias ll='eza --icons=always --group-directories-first --long --git'
+  alias la='eza --icons=always --group-directories-first --long --all --git'
+  alias lt='eza --icons=always --tree --level=2'
+fi
 
 # -------------------------------------------------------------------- Files --
 alias cat='bat --paging=never'
