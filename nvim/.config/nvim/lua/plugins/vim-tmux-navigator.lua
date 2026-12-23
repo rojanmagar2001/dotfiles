@@ -1,6 +1,7 @@
 -- Copied config from https://github.com/christoomey/vim-tmux-navigator
 return {
   'christoomey/vim-tmux-navigator',
+  cond = not vim.env.HERDR_PANE_ID, -- herdr navigation lives in core/keymaps.lua
   cmd = {
     'TmuxNavigateLeft',
     'TmuxNavigateDown',

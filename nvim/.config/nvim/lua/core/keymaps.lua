@@ -46,11 +46,17 @@ vim.keymap.set("n", "<leader>h", "<C-w>s", opts) -- split window horizontally
 vim.keymap.set("n", "<leader>se", "<C-w>=", opts) -- make split windows equal width & height
 vim.keymap.set("n", "<leader>xs", ":close<CR>", opts) -- close current split window
 
--- Navigate between splits
-vim.keymap.set("n", "<C-k>", ":wincmd k<CR>", opts)
-vim.keymap.set("n", "<C-j>", ":wincmd j<CR>", opts)
-vim.keymap.set("n", "<C-h>", ":wincmd h<CR>", opts)
-vim.keymap.set("n", "<C-l>", ":wincmd l<CR>", opts)
+-- Navigate between splits. Inside herdr, a split edge crosses into the next herdr pane
+-- (herdr side: ~/.config/herdr/nav.sh). Outside herdr, vim-tmux-navigator takes over these keys.
+for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  vim.keymap.set("n", "<C-" .. key .. ">", function()
+    local prev = vim.api.nvim_get_current_win()
+    vim.cmd.wincmd(key)
+    if vim.env.HERDR_PANE_ID and vim.api.nvim_get_current_win() == prev then
+      vim.system({ vim.env.HERDR_BIN_PATH or "herdr", "pane", "focus", "--direction", dir, "--current" })
+    end
+  end, opts)
+end
 
 -- Tabs
 vim.keymap.set("n", "<leader>to", ":tabnew<CR>", opts) -- open new tab
