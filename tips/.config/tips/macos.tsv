@@ -1,0 +1,6 @@
+# section	item	description	detail
+apps	Cmd+Tab	Switch to another app	Hold Cmd and keep pressing Tab to move along the list. Add Shift to go backwards.
+apps	Cmd+Space	Open or jump to any app by typing its name	
+windows	Cmd+`	Next window of the same app	The key above Tab on a US keyboard.
+windows	Ctrl+Up	Show all open windows	
+desktops	Ctrl+Left/Right	Previous / next desktop or full-screen app	

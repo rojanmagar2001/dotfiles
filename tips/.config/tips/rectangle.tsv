@@ -1,0 +1,15 @@
+# section	item	description	detail
+halves	Ctrl+Alt+arrow	Snap to the left, right, top or bottom half	Alt is the Option key. Pressing Left or Right again moves the window across to the next display.
+halves	Ctrl+Alt+r	Center half	
+thirds	Ctrl+Alt+d f g	Left, middle or right third	
+thirds	Ctrl+Alt+e / t	Left / right two thirds	Pair them with the thirds to fill the screen: d and t, or e and g.
+quarters	Ctrl+Alt+h / l	First / last quarter	
+quarters	Ctrl+Alt+y / o	First / last three quarters	Pair them with the quarters to fill the screen: h and o, or y and l.
+corners	Ctrl+Alt+u i j k	Top left, top right, bottom left, bottom right	The keys sit in the same square on the keyboard as the corners on the screen.
+size	Ctrl+Alt+Return	Maximize the window	
+size	Ctrl+Alt+Shift+Up	Full height, same width	
+size	Ctrl+Alt+c	Center the window without resizing it	
+size	Ctrl+Alt+= / -	Make the window larger / smaller	
+size	Ctrl+Alt+Delete	Restore the size and place it had before	
+displays	Ctrl+Alt+Cmd+Left/Right	Move the window to the previous / next display	
+trouble	Windows jump back	Quit AeroSpace, or quit Rectangle	Both arrange windows, so running them together makes them fight over positions.
