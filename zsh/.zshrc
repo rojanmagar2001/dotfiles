@@ -40,3 +40,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # opencode
 export PATH=/home/rojanmagar/.opencode/bin:$PATH
+
+# Added by Antigravity IDE
+export PATH="/Users/mac/.antigravity-ide/antigravity-ide/bin:$PATH"
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
