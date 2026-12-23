@@ -1,10 +1,8 @@
 {
-  "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
-  },
   "permissions": {
     "defaultMode": "auto"
   },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -104,14 +102,18 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "playground@claude-plugins-official": true,
     "example-skills@anthropic-agent-skills": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "last30days@last30days-skill": true,
+    "lemo-opuscar@lemolab": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
-      }
+      },
+      "autoUpdate": true
     },
     "karpathy-skills": {
       "source": {
@@ -123,12 +125,25 @@
       "source": {
         "source": "github",
         "repo": "pbakaus/impeccable"
-      }
+      },
+      "autoUpdate": true
     },
     "anthropic-agent-skills": {
       "source": {
         "source": "github",
         "repo": "anthropics/skills"
+      }
+    },
+    "last30days-skill": {
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill"
+      }
+    },
+    "lemolab": {
+      "source": {
+        "source": "github",
+        "repo": "lemomo-ai/lemo-opuscar"
       }
     }
   },
@@ -136,7 +151,9 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "network": {
-      "allowedDomains": ["dev.azure.com"]
+      "allowedDomains": [
+        "dev.azure.com"
+      ]
     },
     "filesystem": {
       "denyRead": [
@@ -146,9 +163,28 @@
         "~/.netrc",
         "~/.docker/config.json",
         "~/.kube/config",
-        "~/.env"
+        "~/.env",
+        "~/.azure",
+        "~/.config/gcloud",
+        "~/.okta",
+        "~/.vault-token",
+        "~/.terraform.d/credentials.tfrc.json",
+        "~/.terraformrc",
+        "~/.claude/.credentials.json",
+        "~/.claude/.credentials.json.sealed",
+        "~/.claude/.device-keys.json"
       ]
-    }
+    },
+    "credentials": {
+      "preset": "none"
+    },
+    "excludedCommands": [
+      "git fetch *",
+      "git pull *",
+      "git push *",
+      "git init *",
+      "gh *"
+    ]
   },
   "effortLevel": "high",
   "modelSettings": {
@@ -159,7 +195,13 @@
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-2": {
       "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "xhigh"
     }
   },
   "autoUpdatesChannel": "latest",
